@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Quanment API",
+    "description": "Postman collection for the Quanment Quantity Measurement REST API (UC17) with Google OAuth2 support. Base URL: http://localhost:8080/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.1.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "measurementId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "description": "OAuth2 / Google Login endpoints",
+      "item": [
+        {
+          "name": "Get Google Login URL",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/google/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "google", "login"]
+            },
+            "description": "Returns the Google OAuth2 consent URL. Open this URL in a browser to login and get the 'code' parameter from the redirect URI."
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth Callback (Code Exchange)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set(\"authToken\", response.token);",
+                  "    console.log(\"Auth token saved to collection variable 'authToken'\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/google/callback",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "google", "callback"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PASTE_CODE_FROM_REDIRECT_URL_HERE\"\n}"
+            },
+            "description": "Exchanges the Google authorization code for an application JWT. The test script automatically saves the token to the 'authToken' variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            },
+            "description": "Returns the profile of the currently authenticated user based on the JWT in the Authorization header."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            },
+            "description": "Clears the user session (client-side should also delete the JWT)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Quantity Measurements",
+      "description": "CRUD operations for quantity measurements (Requires Authentication)",
+      "item": [
+        {
+          "name": "Create Measurement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/measurements",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 5.0,\n  \"unitName\": \"FEET\",\n  \"measurementType\": \"LENGTH\",\n  \"operationType\": \"ADD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Create a new measurement. Requires Bearer Token."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Measurements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/measurements",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements"]
+            },
+            "description": "List all measurements. Requires Bearer Token."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Measurement by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/measurements/{{measurementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements", "{{measurementId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Measurement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/measurements/{{measurementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements", "{{measurementId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 10.0,\n  \"unitName\": \"INCH\",\n  \"measurementType\": \"LENGTH\",\n  \"operationType\": \"CONVERT\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Measurement",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/measurements/{{measurementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements", "{{measurementId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Measurements by Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/measurements/type/LENGTH",
+              "host": ["{{baseUrl}}"],
+              "path": ["measurements", "type", "LENGTH"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Actuator",
+      "description": "Monitoring endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

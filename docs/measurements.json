@@ -1,0 +1,126 @@
+{  "measurements": [
+    {
+      "value": 1000,
+      "unitName": "KILOMETER",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1,
+      "unitName": "METERS",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.01,
+      "unitName": "CENTIMETERS",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.001,
+      "unitName": "MILLIMETERS",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.0254,
+      "unitName": "INCH",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.3048,
+      "unitName": "FEET",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.9144,
+      "unitName": "YARD",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1609.34,
+      "unitName": "MILE",
+      "measurementType": "LENGTH",
+      "operationType": "CONVERT"
+    },
+
+    {
+      "value": 1,
+      "unitName": "KILOGRAM",
+      "measurementType": "WEIGHT",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.001,
+      "unitName": "GRAM",
+      "measurementType": "WEIGHT",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1000,
+      "unitName": "TON",
+      "measurementType": "WEIGHT",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.453592,
+      "unitName": "POUND",
+      "measurementType": "WEIGHT",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.0283495,
+      "unitName": "OUNCE",
+      "measurementType": "WEIGHT",
+      "operationType": "CONVERT"
+    },
+
+    {
+      "value": 1,
+      "unitName": "CELSIUS",
+      "measurementType": "TEMPERATURE",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1,
+      "unitName": "FAHRENHEIT",
+      "measurementType": "TEMPERATURE",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1,
+      "unitName": "KELVIN",
+      "measurementType": "TEMPERATURE",
+      "operationType": "CONVERT"
+    },
+
+    {
+      "value": 1,
+      "unitName": "LITER",
+      "measurementType": "VOLUME",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 0.001,
+      "unitName": "MILLILITER",
+      "measurementType": "VOLUME",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 3.78541,
+      "unitName": "GALLON",
+      "measurementType": "VOLUME",
+      "operationType": "CONVERT"
+    },
+    {
+      "value": 1000,
+      "unitName": "CUBIC_METER",
+      "measurementType": "VOLUME",
+      "operationType": "CONVERT"
+    }
+  ]
+}
